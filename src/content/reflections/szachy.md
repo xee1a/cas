@@ -33,4 +33,6 @@ After a month of playing and solving puzzles almost every day, I have started to
 notice that I am thinking faster, spotting tactics like pins and forks much
 quicker than I used to. The biggest lesson is still patience, because most of my
 mistakes come from moving too fast without checking my opponent's reply, but over
-this month I can feel the balance between speed and care slowly improving.
+this month I can feel the balance between speed and care slowly improving. Since
+then I have kept playing more games alongside the daily puzzles, and the extra
+practice is making the faster thinking feel more natural.
