@@ -49,10 +49,26 @@ gallery:
     caption: "12 Nov"
   - src: /images/alex_activity/nov16.webp
     caption: "16 Nov"
+  - src: /images/alex_activity/nov19.webp
+    caption: "19 Nov"
+  - src: /images/alex_activity/dec3.webp
+    caption: "3 Dec"
 # Real data from Apple Watch (Pool Swim summaries)
 fitness:
   activity: "Swimming"
   workouts:
+    - date: "3 Dec"
+      distance: 1000
+      duration: "24:03"
+      pace: "2:24 /100m"
+      calories: 382
+      avgHr: 150
+    - date: "19 Nov"
+      distance: 1000
+      duration: "23:52"
+      pace: "2:23 /100m"
+      calories: 370
+      avgHr: 134
     - date: "16 Nov"
       distance: 1025
       duration: "23:25"
@@ -175,9 +191,8 @@ Apple Watch, so I can see my distance, pace and heart rate. The summary below
 comes straight from those workouts.
 
 ## Reflection
-Over the past month I have kept swimming regularly, usually around a kilometre a
-session, and I can see it paying off because my times have dropped and my pace is
-noticeably faster than back in September. Lately I have been feeling pretty tired,
-so a few of the swims were shorter and I have been trying to listen to my body
-instead of forcing every session. One week I swapped a swim for a hike to give my
-shoulders a rest and still stay active.
+Over the past month I kept swimming regularly and my pace is noticeably faster
+than it was back in September. Lately though I caught a slight cold and it has been
+really cold outside, so I have been swimming less than usual and listening to my
+body instead of forcing every session. From the new year I am planning to start
+going to the gym, so I can keep building my fitness through the winter.
