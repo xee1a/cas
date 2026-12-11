@@ -3,7 +3,7 @@ title: "Learning Russian on my phone"
 date: 2026-12-10
 person: aleksander
 strands: ["Creativity"]
-learningOutcomes: [1, 2, 5]
+learningOutcomes: [1, 2]
 summary: "I have started learning Russian on my phone during my commute and in spare moments."
 tags: ["languages", "russian", "learning", "growth"]
 hours: 0
