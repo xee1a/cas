@@ -238,6 +238,25 @@ a { color: inherit; }
 }
 .filter-btn:hover { color: var(--text); border-color: var(--muted); }
 .filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+.month-filter { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; }
+.month-label { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.month-select {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.month-select:hover { border-color: var(--muted); }
+@media (max-width: 520px) {
+  .month-filter { margin-left: 0; width: 100%; }
+  .month-select { flex: 1; }
+}
 
 /* Post list */
 .posts { list-style: none; padding: 0; margin: 24px 0 0; }

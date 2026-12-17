@@ -28,6 +28,12 @@ const posts = (
       {STRANDS.map((s) => (
         <button class="filter-btn" data-strand={s}><T en={s} pl={STRAND_PL[s]} /></button>
       ))}
+      <label class="month-filter">
+        <span class="month-label"><T en="Month" pl="Miesiąc" /></span>
+        <select class="month-select">
+          <option value="all" data-en="All months" data-pl="Wszystkie miesiące">All months</option>
+        </select>
+      </label>
     </div>
 
     <PostList posts={posts} person={person.slug} />
@@ -38,14 +44,52 @@ const posts = (
   // Re-run on every view-transition navigation; re-filter when live entries arrive.
   document.addEventListener('astro:page-load', () => {
     const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-    if (!buttons.length) return;
+    const select = document.querySelector<HTMLSelectElement>('.month-select');
+    if (!buttons.length || !select) return;
     let strand = 'all';
-    const apply = () => {
-      document.querySelectorAll<HTMLLIElement>('.post-item').forEach((item) => {
-        const strands = (item.dataset.strands ?? '').split(',');
-        item.style.display = strand === 'all' || strands.includes(strand) ? '' : 'none';
+
+    const curLang = () => (document.documentElement.dataset.lang === 'pl' ? 'pl' : 'en');
+    const monthLabel = (ym: string) => {
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(y, m - 1, 1);
+      return d.toLocaleDateString(curLang() === 'pl' ? 'pl-PL' : 'en-GB', {
+        month: 'long',
+        year: 'numeric',
       });
     };
+
+    const apply = () => {
+      const month = select.value;
+      document.querySelectorAll<HTMLLIElement>('.post-item').forEach((item) => {
+        const strands = (item.dataset.strands ?? '').split(',');
+        const ym = (item.dataset.date ?? '').slice(0, 7);
+        const strandOk = strand === 'all' || strands.includes(strand);
+        const monthOk = month === 'all' || ym === month;
+        item.style.display = strandOk && monthOk ? '' : 'none';
+      });
+    };
+
+    const rebuildMonths = () => {
+      const months = new Set<string>();
+      document.querySelectorAll<HTMLLIElement>('.post-item').forEach((item) => {
+        const ym = (item.dataset.date ?? '').slice(0, 7);
+        if (ym) months.add(ym);
+      });
+      const sorted = [...months].sort().reverse();
+      const prev = select.value;
+      const first = select.querySelector('option[value="all"]')!;
+      const en = curLang() === 'en';
+      first.textContent = en ? 'All months' : 'Wszystkie miesiące';
+      select.querySelectorAll('option:not([value="all"])').forEach((o) => o.remove());
+      for (const ym of sorted) {
+        const opt = document.createElement('option');
+        opt.value = ym;
+        opt.textContent = monthLabel(ym);
+        select.appendChild(opt);
+      }
+      if ([...select.options].some((o) => o.value === prev)) select.value = prev;
+    };
+
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         strand = btn.dataset.strand!;
@@ -54,6 +98,17 @@ const posts = (
         apply();
       });
     });
-    document.querySelector('ul[data-live-person]')?.addEventListener('live-posts', apply);
+    select.addEventListener('change', apply);
+    new MutationObserver(() => rebuildMonths()).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-lang'],
+    });
+    document.querySelector('ul[data-live-person]')?.addEventListener('live-posts', () => {
+      rebuildMonths();
+      apply();
+    });
+
+    rebuildMonths();
+    apply();
   });
 </script>
