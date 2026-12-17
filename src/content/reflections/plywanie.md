@@ -1,6 +1,7 @@
 ---
 title: "Swimming"
 date: 2026-09-25
+months: ["2026-09", "2026-10", "2026-11", "2026-12"]
 person: aleksander
 strands: ["Activity"]
 learningOutcomes: [1, 4]

@@ -24,6 +24,10 @@ const reflections = defineCollection({
     person: z.string(),
     // Data wpisu / doswiadczenia
     date: z.coerce.date(),
+    // Dla dzialan ciaglych: miesiace, w ktorych wpis byl aktywny ("YYYY-MM").
+    // Dzieki temu pojawia sie w filtrze miesiaca dla kazdego z tych miesiecy.
+    // Puste = uzywany jest tylko miesiac z `date`.
+    months: z.array(z.string().regex(/^\d{4}-\d{2}$/)).default([]),
     // Jeden lub wiecej stringow (experience moze laczyc np. Creativity + Service)
     strands: z.array(z.enum(STRANDS)).min(1),
     // Ktore Learning Outcomes pokrywa ten wpis (1-7)

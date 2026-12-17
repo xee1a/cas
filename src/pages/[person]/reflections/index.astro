@@ -58,13 +58,19 @@ const posts = (
       });
     };
 
+    // The months an entry belongs to: its declared data-months (ongoing
+    // activities), or just its own month when none are declared.
+    const monthsOf = (item: HTMLLIElement) => {
+      const declared = (item.dataset.months ?? '').split(',').filter(Boolean);
+      return declared.length ? declared : [(item.dataset.date ?? '').slice(0, 7)].filter(Boolean);
+    };
+
     const apply = () => {
       const month = select.value;
       document.querySelectorAll<HTMLLIElement>('.post-item').forEach((item) => {
         const strands = (item.dataset.strands ?? '').split(',');
-        const ym = (item.dataset.date ?? '').slice(0, 7);
         const strandOk = strand === 'all' || strands.includes(strand);
-        const monthOk = month === 'all' || ym === month;
+        const monthOk = month === 'all' || monthsOf(item).includes(month);
         item.style.display = strandOk && monthOk ? '' : 'none';
       });
     };
@@ -72,8 +78,7 @@ const posts = (
     const rebuildMonths = () => {
       const months = new Set<string>();
       document.querySelectorAll<HTMLLIElement>('.post-item').forEach((item) => {
-        const ym = (item.dataset.date ?? '').slice(0, 7);
-        if (ym) months.add(ym);
+        monthsOf(item).forEach((ym) => months.add(ym));
       });
       const sorted = [...months].sort().reverse();
       const prev = select.value;

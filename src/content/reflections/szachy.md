@@ -1,6 +1,7 @@
 ---
 title: "Chess"
 date: 2026-09-26
+months: ["2026-09", "2026-10", "2026-11", "2026-12"]
 person: aleksander
 strands: ["Creativity"]
 learningOutcomes: [1, 2]
